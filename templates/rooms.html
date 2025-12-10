@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Rooms - Hotel Management System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Rooms</h3>
+    <a href="{{ url_for('add_room') }}" class="btn btn-primary">Add Room</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table mb-0 table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Number</th>
+                    <th>Type</th>
+                    <th>Price/Night</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in rooms %}
+                <tr>
+                    <td>{{ room.id }}</td>
+                    <td>{{ room.number }}</td>
+                    <td>{{ room.type }}</td>
+                    <td>${{ "%.2f"|format(room.price_per_night) }}</td>
+                    <td>
+                        <span class="badge
+                            {% if room.status == 'Available' %}bg-success
+                            {% elif room.status == 'Occupied' %}bg-danger
+                            {% else %}bg-secondary{% endif %}">
+                            {{ room.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-3">
+                        No rooms found. Click "Add Room" to create one.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

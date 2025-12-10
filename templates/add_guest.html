@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Add Guest - Hotel Management System{% endblock %}
+
+{% block content %}
+<h3 class="mb-3">Add Guest</h3>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="full_name" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Guest</button>
+            <a href="{{ url_for('guests') }}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

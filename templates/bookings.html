@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Bookings - Hotel Management System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Bookings</h3>
+    <a href="{{ url_for('add_booking') }}" class="btn btn-primary">Add Booking</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table mb-0 table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Room</th>
+                    <th>Guest</th>
+                    <th>Check-In</th>
+                    <th>Check-Out</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.id }}</td>
+                    <td>{{ booking.room.number }}</td>
+                    <td>{{ booking.guest.full_name }}</td>
+                    <td>{{ booking.check_in }}</td>
+                    <td>{{ booking.check_out }}</td>
+                    <td><span class="badge bg-info">{{ booking.status }}</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-3">
+                        No bookings found. Click "Add Booking" to create one.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

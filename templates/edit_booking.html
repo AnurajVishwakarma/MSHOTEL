@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Edit Booking - Hotel Management System{% endblock %}
+
+{% block content %}
+<h3 class="mb-3">Edit Booking</h3>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Room</label>
+                <select name="room_id" class="form-select" required>
+                    {% for room in rooms %}
+                    <option value="{{ room.id }}" {% if room.id == booking.room_id %}selected{% endif %}>
+                        {{ room.number }} - {{ room.type }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Guest</label>
+                <select name="guest_id" class="form-select" required>
+                    {% for guest in guests %}
+                    <option value="{{ guest.id }}" {% if guest.id == booking.guest_id %}selected{% endif %}>
+                        {{ guest.full_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Check-In Date</label>
+                <input type="date" name="check_in" class="form-control" required
+                       value="{{ booking.check_in }}" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Check-Out Date</label>
+                <input type="date" name="check_out" class="form-control" required
+                       value="{{ booking.check_out }}" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-select" required>
+                    <option value="Confirmed" {% if booking.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                    <option value="Checked-in" {% if booking.status == 'Checked-in' %}selected{% endif %}>Checked-in</option>
+                    <option value="Completed" {% if booking.status == 'Completed' %}selected{% endif %}>Completed</option>
+                    <option value="Cancelled" {% if booking.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a href="{{ url_for('bookings') }}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
